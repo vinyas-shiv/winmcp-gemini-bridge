@@ -1,0 +1,36 @@
+name: Build Standalone Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build single-file GUI executable with PyInstaller
+        run: |
+          pip install pyinstaller
+          pyinstaller --noconfirm --onefile --windowed --name "WinMCP-Gemini-Bridge" app.py
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinMCP-Gemini-Bridge-Windows-x64
+          path: dist/WinMCP-Gemini-Bridge.exe
+
+      - name: Publish to GitHub Release (on version tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/WinMCP-Gemini-Bridge.exe
