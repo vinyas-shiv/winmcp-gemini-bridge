@@ -1,0 +1,11 @@
+[project]
+name = "winmcp-gemini-bridge"
+version = "1.0.0"
+description = "Zero-dependency Windows GUI launcher & Cloud OAuth bridge connecting Windows-MCP natively to Google Gemini Connected Apps."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.gui-scripts]
+winmcp-gemini-bridge = "app:main"
